@@ -1,1 +1,3 @@
-spring.application.name=ms-payment
+spring:
+  profiles:
+    active: dev
