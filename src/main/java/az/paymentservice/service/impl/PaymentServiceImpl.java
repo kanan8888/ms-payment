@@ -1,6 +1,6 @@
 package az.paymentservice.service.impl;
 
-import az.paymentservice.annotation.ActionLog;
+import az.paymentservice.annotation.Log;
 import az.paymentservice.dao.entity.Payment;
 import az.paymentservice.dao.repository.PaymentRepository;
 import az.paymentservice.dto.response.PaymentResponse;
@@ -30,7 +30,7 @@ public class PaymentServiceImpl implements PaymentService {
     private final PaymentProvider paymentProvider;
     private final PaymentEventPublisher paymentEventPublisher;
 
-    @ActionLog(ProcessPayment)
+    @Log(ProcessPayment)
     @Transactional
     public PaymentResponse processPayment(UUID paymentId, UUID customerId) {
         var payment = findById(paymentId);
@@ -60,7 +60,7 @@ public class PaymentServiceImpl implements PaymentService {
         return PaymentMapper.toPaymentResponse(payment);
     }
 
-    @ActionLog(GetPayment)
+    @Log(GetPayment)
     public PaymentResponse getPayment(UUID paymentId, UUID customerId) {
         var payment = findById(paymentId);
 
@@ -72,14 +72,12 @@ public class PaymentServiceImpl implements PaymentService {
     }
 
 
-    @Transactional
     public void handleOrderCreated(OrderEvent event) {
         var payment = PaymentMapper.toPayment(event);
         var saved = paymentRepository.save(payment);
         log.info("ActionLog.CreatePayment.info - paymentId: {}", saved.getId());
     }
 
-    @Transactional
     public void handleOrderDelivered(OrderEvent event) {
         var payment = paymentRepository.findByOrderId(event.getOrderId())
                 .orElseThrow(() -> PaymentException.notFoundByOrderId(event.getOrderId()));
@@ -93,7 +91,6 @@ public class PaymentServiceImpl implements PaymentService {
         log.info("ActionLog.HandleOrderDelivered.info - paymentId: {}", payment.getId());
     }
 
-    @Transactional
     public void handleOrderCancelled(OrderEvent event) {
         paymentRepository.findByOrderId(event.getOrderId())
                 .ifPresent(payment -> {
