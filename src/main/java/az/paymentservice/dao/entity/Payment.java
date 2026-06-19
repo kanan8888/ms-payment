@@ -51,7 +51,7 @@ public class Payment {
 
     @ToString.Exclude
     @Column(length = 100)
-    private String providerReference;  // mock üçün UUID, Stripe üçün charge ID
+    private String providerReference;
 
     @CreatedDate
     @Column(nullable = false, updatable = false)

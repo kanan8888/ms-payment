@@ -5,14 +5,13 @@ import az.paymentservice.dto.response.PaymentResponse;
 import az.paymentservice.enums.PaymentStatus;
 import az.paymentservice.event.OrderEvent;
 import az.paymentservice.event.PaymentEvent;
-import lombok.experimental.UtilityClass;
 
 import java.time.Instant;
 
-@UtilityClass
-public class PaymentMapper {
 
-    public PaymentEvent toPaymentEvent(Payment payment, PaymentStatus status) {
+public interface PaymentMapper {
+
+    static PaymentEvent toPaymentEvent(Payment payment, PaymentStatus status) {
         return PaymentEvent.builder()
                 .paymentId(payment.getId())
                 .orderId(payment.getOrderId())
@@ -24,7 +23,7 @@ public class PaymentMapper {
                 .build();
     }
 
-    public PaymentResponse toPaymentResponse(Payment payment) {
+    static PaymentResponse toPaymentResponse(Payment payment) {
         return PaymentResponse.builder()
                 .id(payment.getId())
                 .orderId(payment.getOrderId())
@@ -38,7 +37,7 @@ public class PaymentMapper {
                 .build();
     }
 
-    public Payment toPayment(OrderEvent event) {
+    static Payment toPayment(OrderEvent event) {
         return Payment.builder()
                 .orderId(event.getOrderId())
                 .customerId(event.getCustomerId())
