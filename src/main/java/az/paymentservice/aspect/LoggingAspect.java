@@ -1,6 +1,6 @@
 package az.paymentservice.aspect;
 
-import az.paymentservice.annotation.ActionLog;
+import az.paymentservice.annotation.Log;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 public class LoggingAspect {
 
     @Around("@annotation(actionLog)")
-    public Object logAround(ProceedingJoinPoint joinPoint, ActionLog actionLog)
+    public Object logAround(ProceedingJoinPoint joinPoint, Log actionLog)
             throws Throwable {
 
         var prefix = "ActionLog." + actionLog.value().name();
